@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Produksi Kreatif Iklan Facebook — Proyek Konsep Portofolio</title>
+<meta name="description" content="Board kanban untuk mengelola produksi kreatif iklan Facebook: ide, naskah, produksi, review, siap tayang, sudah tayang. Dilengkapi filter, penanda deadline, statistik, dan ekspor CSV. Proyek konsep berdasarkan brief Portolabs.">
+<meta name="author" content="Muhammad Aditiya Fieri Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Board Produksi Kreatif Iklan Facebook">
+<meta property="og:description" content="Pusat manajemen produksi kreatif iklan Facebook dalam bentuk board kanban. Proyek konsep portofolio berdasarkan brief Portolabs, bukan klien berbayar.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231877f2'/%3E%3Crect x='14' y='22' width='18' height='56' rx='4' fill='white'/%3E%3Crect x='41' y='22' width='18' height='40' rx='4' fill='white' opacity='.75'/%3E%3Crect x='68' y='22' width='18' height='26' rx='4' fill='white' opacity='.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Board Produksi Kreatif Iklan Facebook",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "id",
+  "author": { "@type": "Person", "name": "Muhammad Aditiya Fieri Gunawan" },
+  "description": "Proyek konsep portofolio berdasarkan brief Portolabs: board kanban manajemen produksi kreatif iklan Facebook."
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div>
+      <h1>Board Produksi Kreatif Iklan Facebook</h1>
+      <p class="subtitle">Satu board buat ngatur semua materi iklan: dari ide sampai sudah tayang.</p>
+    </div>
+    <button id="btn-add" class="btn btn-primary" type="button">+ Kreatif Baru</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Ringkasan board">
+    <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total kreatif</span></div>
+    <div class="stat"><span class="stat-num" id="stat-tayang">0</span><span class="stat-label">Sudah tayang</span></div>
+    <div class="stat"><span class="stat-num" id="stat-persen">0%</span><span class="stat-label">Progres tayang</span></div>
+    <div class="stat stat-warn"><span class="stat-num" id="stat-mepet">0</span><span class="stat-label">Deadline ≤ 3 hari</span></div>
+    <div class="stat stat-danger"><span class="stat-num" id="stat-telat">0</span><span class="stat-label">Terlambat</span></div>
+  </section>
+
+  <section class="toolbar" aria-label="Filter dan aksi">
+    <label class="field grow">
+      <span>Cari</span>
+      <input id="f-query" type="search" placeholder="Judul, kampanye, PIC, catatan…">
+    </label>
+    <label class="field">
+      <span>Kampanye</span>
+      <select id="f-campaign"><option value="">Semua kampanye</option></select>
+    </label>
+    <label class="field">
+      <span>Format</span>
+      <select id="f-format">
+        <option value="">Semua format</option>
+        <option>Gambar</option><option>Video</option><option>Carousel</option><option>Story/Reels</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Prioritas</span>
+      <select id="f-priority">
+        <option value="">Semua prioritas</option>
+        <option>Rendah</option><option>Sedang</option><option>Tinggi</option>
+      </select>
+    </label>
+    <div class="toolbar-actions">
+      <button id="btn-export" class="btn" type="button">Ekspor CSV</button>
+      <button id="btn-reset" class="btn btn-ghost" type="button">Reset data contoh</button>
+    </div>
+  </section>
+
+  <p class="hint">Kartu bisa digeser pakai drag &amp; drop (di desktop) atau tombol ← → di tiap kartu. Klik kartu buat edit. Data tersimpan di browser ini (localStorage), tidak dikirim ke mana-mana.</p>
+
+  <section id="board" class="board" aria-label="Board tahap produksi"></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Proyek konsep untuk portofolio.</strong> Board ini saya buat berdasarkan brief Portolabs
+    “<a href="https://portolabs.id/app/brief/pembuatan-board-notion-untuk-manajemen-produksi-kreatif-iklan-facebook" target="_blank" rel="noopener">Pembuatan Board Notion untuk Manajemen Produksi Kreatif Iklan Facebook</a>”.
+    Ini bukan pekerjaan untuk klien berbayar, dan semua nama kampanye, PIC, serta deadline di dalamnya adalah data contoh.</p>
+    <p>Dibuat oleh Muhammad Aditiya Fieri Gunawan · HTML, CSS, JavaScript tanpa framework.</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <form id="card-form" class="modal-box" novalidate>
+    <h2 id="form-title">Kreatif Baru</h2>
+    <input type="hidden" id="in-id">
+    <label class="field"><span>Judul kreatif *</span>
+      <input id="in-title" type="text" placeholder="Mis. Video unboxing produk" required>
+    </label>
+    <div class="grid2">
+      <label class="field"><span>Kampanye *</span>
+        <input id="in-campaign" type="text" placeholder="Mis. Promo Akhir Tahun" required>
+      </label>
+      <label class="field"><span>PIC</span>
+        <input id="in-pic" type="text" placeholder="Nama penanggung jawab">
+      </label>
+      <label class="field"><span>Format</span>
+        <select id="in-format"><option>Gambar</option><option>Video</option><option>Carousel</option><option>Story/Reels</option></select>
+      </label>
+      <label class="field"><span>Tahap</span>
+        <select id="in-stage"></select>
+      </label>
+      <label class="field"><span>Deadline</span>
+        <input id="in-deadline" type="date">
+      </label>
+      <label class="field"><span>Prioritas</span>
+        <select id="in-priority"><option>Rendah</option><option selected>Sedang</option><option>Tinggi</option></select>
+      </label>
+    </div>
+    <label class="field"><span>Catatan</span>
+      <textarea id="in-notes" rows="3" placeholder="Brief singkat, ukuran materi, referensi, dll."></textarea>
+    </label>
+    <p id="form-error" class="form-error" role="alert"></p>
+    <div class="form-actions">
+      <button id="btn-delete" class="btn btn-danger" type="button" hidden>Hapus</button>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" type="button" data-close>Batal</button>
+      <button class="btn btn-primary" type="submit">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
